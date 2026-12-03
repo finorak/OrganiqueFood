@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% comment %} <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"> {% endcomment %}
+    <link rel="stylesheet" href="{% static "css/fontawesome-free-6.7.2-web/css/all.css" %}">
+    <link rel="stylesheet" href="{% static "css/style.css" %}">
+    {% block style %}<link rel="stylesheet" href="{% static "css/mediaquery.css" %}">{% endblock style %}
+    <title>Food Organique</title>
+</head>
+<body>
+    
+    {% include "navbar.html" %}
+    
+    {% block content %}
+    
+    {% endblock content %}
+
+    {% include "footer.html" %}
+    <script src="{% static "js/script.js" %}"></script>
+</body>
+
+</html>

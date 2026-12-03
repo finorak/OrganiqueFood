@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="product-filter">
+    {% if searched %}
+            <h1>Résult For {{ searched }}</h1>
+        {% else %}
+            <h1>Aliment A la mode : </h1>
+    {% endif %}
+    <ul class="filters">
+        <li><a href="{% url "product-viewer" %}">Touts</a></li>
+        {% for filter in filters %}
+            <li><a href="{{ filter.name }}">{{ filter.name }}</a></li>
+        {% endfor %}
+    </ul>
+    <select name="filters-select" id="filters">
+        <option value="all"><a href="{% url "product-viewer" %}">Touts</a></option>
+        {% for filter in filters %}
+            <option value="{{ filter.name }}"><a href="{{ filter.name }}">{{ filter.name }}</a></option>
+        {% endfor %}
+    </select>
+</div>
+<div class="product-container">
+    {% if searched %}
+        {% for product in products %}
+        <div class="product">
+            <p class="product-badge">New</p>
+            <div class="product-img">
+                <img src="{{ product.img.url }}" alt="{{ product.name }}">
+            </div>
+            <ul class="choices">
+                <li><a href="#"><i class="fa fa-search"></i></a></li>
+                <li><a href="#"><i class="fa fa-heart"></i></a></li>
+                <li><a href="#"><i class="fa fa-shopping-cart"></i></a></li>
+            </ul>
+            <span class="product-name">{{ product.name }}</span>
+            <p class="price">{{ product.price }}Ar {% if product.discount %}<del class="discount">{{ product.discount }}</del>{% endif %}</p>
+        </div>
+        {% endfor %}
+    {% else %}
+        {% for product in products %}
+            <div class="product">
+                <p class="product-badge">New</p>
+                <div class="product-img">
+                    <img src="{{ product.img.url }}" alt="{{ product.name }}">
+                </div>
+                <ul class="choices">
+                    <li><a href="#"><i class="fa fa-search"></i></a></li>
+                    <li><a href="#"><i class="fa fa-heart"></i></a></li>
+                    <li><a href="#"><i class="fa fa-shopping-cart"></i></a></li>
+                </ul>
+                <span class="product-name">{{ product.name }}</span>
+                <p class="price">{{ product.price }}Ar {% if product.discount%}<del class="discount">{{ product.discount}}</del>{% endif %}</p>
+
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
+{% endblock content %}
